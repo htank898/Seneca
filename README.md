@@ -1,5 +1,9 @@
 # Seneca
 
+![One announcement about a late ferry, built by Seneca as a slide deck, letter, interactive guide, chart, equation, banner, 3D model, walking figure, poster and video. The camera flies between them, then pulls back to show the whole set.](docs/seneca-showcase.gif)
+
+The whole clip is one HTML page, drawn with [HTML in Canvas](skills/html-in-canvas/SKILL.md) and rendered by Seneca.
+
 [Claude Code](https://claude.com/claude-code) skills that build communication artifacts in HTML, CSS, and JavaScript (and Blender, for 3D), then render them to PDF, PNG, GIF, or MP4. A front door, `/seneca`, reads the audience and the moment, picks the formats that fit, and builds them as one package in one visual style.
 
 ## Skills
@@ -55,8 +59,6 @@ Describe the situation and let Seneca choose:
 Or name a format and that skill runs directly:
 
 > Make a 6-slide status deck on the Q3 migration, answer first.
-
-Examples made with the skills are in [`examples/`](examples).
 
 ## License
 
