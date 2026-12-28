@@ -1,10 +1,10 @@
 # Third-party notices
 
-This repository's own code is MIT licensed (see `LICENSE`). The skills install and run the open-source tools below on your machine. None of them are copied into this repository. Each is free to use commercially, except where noted below (DINOv3, used by `character-3d`, has its own license).
+This repository's own code is MIT licensed (see `LICENSE`). The skills install and run the open-source tools below on your machine. None of them are copied into this repository, except the ones `annotator` bundles (listed below). Each is free to use commercially, except where noted below (DINOv3, used by `character-3d`, has its own license).
 
 | Component | Used by | License | Source |
 |---|---|---|---|
-| Playwright | every skill (headless Chromium) | Apache-2.0 | https://github.com/microsoft/playwright |
+| Playwright | the HTML-rendering skills (headless Chromium) | Apache-2.0 | https://github.com/microsoft/playwright |
 | FFmpeg | gif-create, math, interactive-guide, video-edit | LGPL-2.1+ (GPL in some builds) | https://ffmpeg.org |
 | Manim Community | math | MIT | https://github.com/ManimCommunity/manim |
 | ManimPango | math (via Manim) | MIT; its bundled Pango/Cairo binaries are LGPL | https://github.com/ManimCommunity/ManimPango |
@@ -25,6 +25,15 @@ This repository's own code is MIT licensed (see `LICENSE`). The skills install a
 | VTracer (visioncortex), contourpy | ellipse-paint (image tracing to vector paths; contour lines) | VTracer: MIT; contourpy: BSD-3-Clause | https://github.com/visioncortex/vtracer |
 | Real-ESRGAN (`realesrgan-ncnn-vulkan` + models), downloaded at runtime by `pod_export.py --install-upscaler`, not bundled | ellipse-paint (upscaling image input for print) | BSD-3-Clause | https://github.com/xinntao/Real-ESRGAN |
 | Quaternius Universal Animation Library 1 and 2 (Standard tier) | animate (`clips-fetch.mjs`, downloaded on request) | CC0 1.0 (public domain) | https://quaternius.com/packs/universalanimationlibrary.html |
+
+**annotator** includes copies of these in `skills/annotator/public/vendor/`, each with its license file beside it:
+
+| Component | Used by | License | Source |
+|---|---|---|---|
+| pdf.js 6.5.438 | annotator (reading PDFs) | Apache-2.0 | https://github.com/mozilla/pdf.js |
+| Files pdf.js ships with: OpenJPEG, JBIG2, QCMS and QuickJS WebAssembly builds, Foxit and Liberation fonts, a CGATS001 color profile | annotator (via pdf.js) | Per component: see the `LICENSE` files in `pdfjs/wasm/`, `pdfjs/standard_fonts/` and `pdfjs/iccs/` | https://github.com/mozilla/pdf.js |
+| morphdom | annotator (updating the page in place) | MIT | https://github.com/patrick-steele-idem/morphdom |
+| Libre Franklin | annotator (interface font) | OFL-1.1 | https://github.com/impallari/Libre-Franklin |
 
 **character-3d** installs these into `~/.cache/seneca/char3d/`, outside the repository:
 

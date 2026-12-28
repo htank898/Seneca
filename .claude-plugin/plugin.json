@@ -1,6 +1,6 @@
 {
   "name": "seneca",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Build the disc, not the butler. Tell Seneca what you need to communicate and to whom, and it picks the formats and builds them: slide decks, custom-stationery PDFs, graphics and banners, big-number scale animations, looping GIFs, interactive software guides, and math (Manim animations, KaTeX, LaTeX), all made the way AI works best, with HTML, CSS, and JavaScript.",
   "author": {
     "name": "Harrison Tankersley"
@@ -56,6 +56,8 @@
     "generative-art",
     "ellipses",
     "poster",
-    "t-shirt"
+    "t-shirt",
+    "annotate",
+    "pdf-editing"
   ]
 }

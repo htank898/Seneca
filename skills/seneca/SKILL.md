@@ -48,6 +48,7 @@ Pick the **smallest set of formats where each one has a distinct job**. That's u
 | Animate a character or model: walk, gaits, everyday actions from ready-made clips (talk, wave, sit, dance, punch), sports motion ("make my model walk in and wave", "a pitcher from the windup") | **Animated 3D clip** (MP4) | **GIF** loop of one cycle, or a **graphic** still |
 | A character (from AI image art or a drawing) that should become a 3D model to animate | **Rigged 3D character** (`.blend` + `.glb`) | A **3D render** turntable via `blender`, or an **adapted shot** driving it with real footage |
 | Artwork to sell: Etsy, print-on-demand posters, tees, mugs, stickers, digital downloads | **ellipse-paint** artwork and its 300 DPI print set per product | A **timelapse** MP4 for the listing video, plus **graphic** mockups for the listing photos |
+| They want to mark up or revise a finished PDF or static page themselves, by pointing at it | **Annotator**, opened for them to import the file | |
 
 When stakeholder groups differ a lot, tailor rather than add formats. For example, execs get the deck and the working team gets the PDF with the appendix.
 
@@ -74,6 +75,7 @@ Use the matching skill for each format. Load it with the Skill tool (it may have
 | Animate a character or model: walk, gaits, ready-made clips (Quaternius, Mixamo), sports motion, mocap/BVH retarget | `animate` |
 | Character image to a rigged 3D model (local image-to-3D + Rigify) | `character-3d` |
 | Stylised artwork: soft ellipse painting, sharp flat-colour traces, or geometric generative prints (from a Gemini concept, photo or nothing), including print-on-demand files | `ellipse-paint` |
+| Hands-on markup of a finished PDF or static HTML page | `annotator` |
 
 If a format's skill isn't installed, pick the next-best format from the ones that are and say so.
 
