@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live canvas</title>
+<style>
+  :root { --bg: #20302b; --ink: #1d2422; --muted: #5d6763; --card: #f6f3ea; --accent: #b8432a; --rule: #cfc9b9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg); overflow: hidden; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; color: var(--ink); }
+  /* The scene is a fixed design size, centred. Browsers without HTML in Canvas show exactly this HTML. */
+  #scene { position: absolute; left: 50%; top: 50%; width: 760px; height: 620px; margin: -310px 0 0 -380px; }
+  #panel { position: absolute; left: 80px; top: 50px; width: 600px; height: 520px; padding: 30px; }
+  form { width: 100%; height: 100%; background: var(--card); border-radius: 14px; padding: 40px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 12px 26px rgba(0,0,0,.35); }
+  h1 { font-size: 38px; letter-spacing: -.5px; }
+  p, label { font-size: 18px; line-height: 1.45; color: var(--muted); }
+  input { display: block; width: 100%; margin-top: 6px; font: inherit; font-size: 20px; color: var(--ink); padding: 12px 14px; background: #fff; border: 2px solid var(--rule); border-radius: 8px; }
+  button { font: inherit; font-size: 20px; font-weight: 600; color: #fff; background: var(--accent); border: 0; border-radius: 8px; padding: 14px 24px; align-self: start; cursor: pointer; }
+  button:hover { background: #9c3520; }
+  :focus-visible { outline: 3px solid #2b6fd6; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main id="scene">
+  <div id="panel" class="layer"><form>
+    <h1>Real HTML on a lit, moving surface</h1>
+    <p>The text selects, the field takes typing, and Tab moves through it.</p>
+    <label>Your name <input id="name" autocomplete="off"></label>
+    <button id="go">Press me</button>
+  </form></div>
+</main>
+
+<script>
+const hic = HIC.mount("#scene", { layers: ".layer" });
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches || !HIC.supported;
+let aim = [0, 0], at = [0, 0], drop = 1, center = [.5, .5];
+
+// Draw only while something is moving. Typing, hover and focus repaint the canvas by themselves.
+let busy = false;
+async function run() {
+  if (busy) return; busy = true;
+  let last = performance.now(), moving = true;
+  while (moving) {
+    const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now;
+    at = at.map((v, i) => v + (aim[i] - v) * (1 - Math.exp(-9 * dt)));
+    drop = Math.min(1, drop + dt / 1.1);
+    await hic.render((g) => g.draw("#panel", {
+      matrix: { rotateY: at[0] * 16, rotateX: -at[1] * 12 }, light: .7, gloss: .25,
+      effects: drop < 1 ? [["ripple", { p: drop, center, amount: 16, width: 90 }]] : [],
+    }));
+    moving = drop < 1 || Math.hypot(aim[0] - at[0], aim[1] - at[1]) > .002;
+    if (moving) await new Promise(requestAnimationFrame);
+  }
+  busy = false;
+}
+if (!still) {
+  addEventListener("pointermove", (e) => { if (e.pointerType === "touch") return; aim = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; run(); });
+  document.documentElement.addEventListener("pointerleave", () => { aim = [0, 0]; run(); });
+}
+document.querySelector("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const n = document.querySelector("#name").value.trim();
+  document.querySelector("#go").textContent = n ? `Hello, ${n}` : "Pressed";
+  if (!still) { center = [.25, .78]; drop = 0; run(); }
+});
+run();
+</script>
+</body>
+</html>

@@ -12,6 +12,8 @@ Paths below are relative to this skill's base directory.
 ## 1. Design pass
 If the `frontend-design` skill is available, invoke it first and treat the page as a designed object: palette, type pairing, and an ornament language that fit the occasion (a trip announcement can borrow from postage stamps and travel posters; a thank-you can feel letterpressed; a report can feel editorial). If it isn't available, choose those three things deliberately yourself. Default Times on white is the humanoid robot here.
 
+**No canvas here.** HTML in Canvas prints as a picture, so the text would stop being selectable. Use HTML and CSS.
+
 ## 2. Gather only what's missing
 Use defaults from `reference/pdf-parameters.md` for anything not stated:
 - **Document type and occasion**, which drive the stationery theme

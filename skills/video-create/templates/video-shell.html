@@ -73,6 +73,9 @@ window.VIDEO = window.VIDEO || (function () {
   return { ...CONFIG, duration, scenes };
 })();
 const V = window.VIDEO;
+// Size the stage now, so scene code can measure it (HIC.mount does).
+document.documentElement.style.setProperty("--w", V.width + "px");
+document.documentElement.style.setProperty("--h", V.height + "px");
 
 /* ---------- time helpers (all pure functions of t, in seconds) ---------- */
 const TAU = Math.PI * 2;
@@ -144,8 +147,6 @@ window.renderFrame = function (t, info) {
 (function () {
   const { width, height, fps, duration } = V;
   const stage = $("#stage");
-  document.documentElement.style.setProperty("--w", width + "px");
-  document.documentElement.style.setProperty("--h", height + "px");
   if (window.__CAPTURE__) { document.documentElement.classList.add("capture"); window.renderFrame(0, { frame: 0, fps, duration }); return; }
   const fit = () => {
     const k = Math.min(innerWidth / width, innerHeight / height);

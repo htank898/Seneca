@@ -53,6 +53,19 @@ When stakeholder groups differ a lot, tailor rather than add formats. For exampl
 
 Then state the plan in two or three lines: which formats, the job of each, and the order to use them in. **Then keep going.** Don't wait for approval unless the request was ambiguous about something that changes the plan.
 
+### Canvas first
+**Draw with HTML in Canvas whenever the format allows it.** It puts real, live HTML on the GPU, so type, charts and screens can tilt, bend, ripple, melt or turn like a page. CSS and slide software can't do that, and it's the main visual advantage Seneca has. Load `html-in-canvas` with the format's own skill and follow both.
+
+| Format | Default |
+|---|---|
+| GIF, narrated video, overlay graphics on footage | Yes. Seneca renders these itself, so every viewer sees the effect |
+| Graphic or banner | Yes, when anything has depth, texture, a lens or a tilt. Not for flat type on a flat field |
+| Deck | Yes, for the one or two transitions where the story turns. Other browsers get a fade |
+| Interactive guide | For the intro, the finish and click feedback. The replica stays plain HTML |
+| PDF, LaTeX, Manim, Blender | No |
+
+Plan it here: name the one canvas moment in each piece and what it says ("the old budget peels away to the new one"). If a piece on the "yes" rows doesn't use it, give the reason in the hand-off.
+
 ## 4. Build
 Use the matching skill for each format. Load it with the Skill tool (it may have a `seneca:` prefix) and follow its full process, including its design and verification steps:
 
@@ -69,6 +82,7 @@ Use the matching skill for each format. Load it with the Skill tool (it may have
 | Interactive click-through guide | `interactive-guide` |
 | Narrated video | `video-create` |
 | Edit a talking-head recording | `video-edit` |
+| Any of the moving, interactive or image formats above, drawn through a canvas | `html-in-canvas`, together with that format's skill |
 | 3D render, product shot, turntable | `blender` |
 | Footage restaged as a 3D animated scene (pose capture + Blender) | `adapt` |
 | Animate a character or model: walk, gaits, ready-made clips (Quaternius, Mixamo), sports motion, mocap/BVH retarget | `animate` |
@@ -81,7 +95,7 @@ Package rules:
 - **One visual identity.** Do the design pass once and reuse it: the same palette, type, and motif across every format, with CSS variables copied verbatim. The pieces should obviously belong together.
 - **Build in order.** The primary format comes first, then the supporting ones, reusing its wording and visuals.
 - **One folder.** Put everything in `<short-slug>/` in the current project (or where the person asked), with the spine, each source HTML, and each rendered file.
-- **Portable.** Every deliverable must open for someone with no Claude and no special software. That means self-contained HTML, PDF, PNG, GIF, or MP4. Many email systems block `.html` attachments, so when an HTML deliverable is meant to be sent, also render its PDF, GIF, or PNG fallback.
+- **Portable.** Every deliverable must open for someone with no Claude and no special software. That means self-contained HTML, PDF, PNG, GIF, or MP4. HTML that uses canvas effects must also read well without them, since Safari and Firefox show the plain version. Many email systems block `.html` attachments, so when an HTML deliverable is meant to be sent, also render its PDF, GIF, or PNG fallback.
 - **Clean in every frame.** No overlapping or clipped text or icons in any format or frame: crowded things fade out or move aside. Positions stay stable during motion, and anything showing magnitude uses an honest linear scale. Each skill's verify step checks this, so don't skip it.
 - **Math is typeset, never faked.** Any equation in any format goes through `math`: `typeset.mjs` for HTML pieces, Manim for motion. A Manim `--clip` is a transparent layer that can be composited into a `video-create` or `gif-create` piece, so a video or GIF can carry a math beat without switching style.
 - **Don't invent facts.** Use only the numbers, names, and dates from the source material. If something important is missing, put a clearly marked placeholder in and list it at the end.

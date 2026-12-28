@@ -12,6 +12,8 @@ Paths below are relative to this skill's base directory.
 ## 1. Design pass
 If the `frontend-design` skill is available, invoke it for the **guide layer** (the frame, coach card, and spotlight). The **replica** should look like the real app, but the guide layer should be clearly its own thing so nobody mistakes the practice copy for the product.
 
+**Canvas first, around the replica:** use the `html-in-canvas` skill for the guide's intro and finish, and for feedback on a correct click. Keep the replica itself in plain HTML so its targets never move, and make sure the guide works without the effects.
+
 ## 2. Gather only what's missing
 - **App and screen(s)**, plus the **task or tour**: "tour of the home screen", "submit an expense", "convert a lead"
 - **Audience**: first-timers need orientation steps; experienced users want only the task.

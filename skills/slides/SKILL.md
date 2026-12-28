@@ -12,6 +12,8 @@ Paths below are relative to this skill's base directory.
 ## 1. Design pass
 If the `frontend-design` skill is available, invoke it before writing slides and commit to an aesthetic direction that fits the audience: palette, type pairing, and a recurring visual motif. If it isn't available, choose those deliberately yourself. Avoid the defaults that make decks look generated: centered bullets on white, blue-to-purple gradients, emoji as icons, a title on every slide in the same spot.
 
+**Canvas first:** pick the one or two places where the story turns and give those slides a canvas transition from the `html-in-canvas` skill (step 3). The rest of the deck stays quiet.
+
 ## 2. Gather only what's missing
 Infer from the request and use `reference/deck-parameters.md` defaults. Ask only for what you can't infer and what would change the deck:
 - **Mode**: pitch / proposal, training, status update, narrative keynote, data readout. This sets slide count, density, and structure.
@@ -25,7 +27,7 @@ Infer from the request and use `reference/deck-parameters.md` defaults. Ask only
 2. Set `data-width` / `data-height` on `#deck` for the form factor, and the default `data-transition`.
 3. Restyle the **THEME** block (tokens plus layout archetypes) to the design direction. Add new layout classes as needed.
 4. Write slides as `<section class="slide layout-…">`. Per slide, you can use:
-   - `data-transition="fade|slide|zoom|rise|none"`
+   - `data-transition="fade|slide|zoom|rise|none"`, or a canvas one: `liquid|peel|dissolve|mosaic`. For those, name the source `deck.src.html` and build it with `node ../html-in-canvas/scripts/prepare.mjs deck.src.html`. Browsers without HTML in Canvas show a fade, and the PDF is unchanged.
    - `data-build` on elements to reveal them one at a time (`data-build="dim"` shows them faded until revealed)
    - `<aside class="notes">` for speaker notes
 5. Build visuals as code: inline SVG diagrams, CSS/SVG charts drawn from the real numbers, and code-native illustrations. Don't leave "image here" placeholders unless the user will supply photos.

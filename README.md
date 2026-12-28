@@ -1,5 +1,9 @@
 # Seneca
 
+![One announcement about a late ferry, built by Seneca as a slide deck, letter, interactive guide, chart, equation, banner, 3D model, walking figure, poster and video. The camera flies between them, then pulls back to show the whole set.](docs/seneca-showcase.gif)
+
+The whole clip is one HTML page, drawn with [HTML in Canvas](skills/html-in-canvas/SKILL.md) and rendered by Seneca.
+
 [Claude Code](https://claude.com/claude-code) skills that build communication artifacts in HTML, CSS, and JavaScript (and Blender, for 3D), then render them to PDF, PNG, GIF, or MP4. A front door, `/seneca`, reads the audience and the moment, picks the formats that fit, and builds them as one package in one visual style.
 
 ## Skills
@@ -13,6 +17,7 @@
 | **banner** | Profile and page banners (LinkedIn, X, YouTube, GitHub) checked against avatar and crop zones | `.png` at 2× |
 | **ellipse-paint** | Images painted from vector shapes: any source (a Gemini concept, photo, or sketch) rebuilt as soft layered ellipses or traced into sharp flat-colour screen-print art, plus generative styles (ellipse blooms, Bauhaus grids, Truchet curves, circle packing, contours), with a build-up timelapse and 300 DPI print-on-demand exports (posters, tees, mugs, stickers), including straight from a Gemini image with background cut-out and Real-ESRGAN upscaling | `.svg` / `.png` / `.jpg` + `.mp4` |
 | **gif-create** | Looping motion graphics, with optional sound effects and chalkboard callouts over scenes or real footage | `.gif` + `.mp4` |
+| **html-in-canvas** | Live HTML drawn through a WebGL canvas: page turns, liquid transitions, lit 3D cards, lenses and textures on real type. The other skills use it by default for anything that moves | Inside any `.gif`, `.mp4`, `.png`, or `.html` |
 | **interactive-guide** | Click-through software walkthroughs on a rebuilt replica of the app | `.html` + `.gif` |
 | **math** | Manim animations, KaTeX equations inside any other format, and LaTeX documents | `.mp4` / `.gif` / `.html` / `.pdf` |
 | **video-create** | Narrated videos with a local Kokoro voice-over and captions | `.mp4` + `.vtt` / `.srt` |
@@ -37,7 +42,8 @@ Plugin skills are namespaced (`/seneca:seneca`, `/seneca:slides`, …). For a ba
 
 ## Requirements
 
-- **Everything:** Node 18+ and `ffmpeg`. Each skill installs its own Playwright on first render.
+- **Everything:** Node 20+ and `ffmpeg`. Each skill installs its own Playwright on first render.
+- **Canvas effects in HTML files:** Chrome or Edge 157+. Safari and Firefox show the same page without the effects. Rendered GIFs, videos, and images look the same everywhere.
 - **Python tools:** [`uv`](https://docs.astral.sh/uv/) for Manim (`math`), Whisper (`video-edit`), Kokoro (`video-create`), and MediaPipe pose capture (`animate`, `adapt`). Each builds a private Python env on first use.
 - **LaTeX PDFs:** `tectonic` (`math`).
 - **3D:** Blender for `blender`, `character-3d`, `animate`, and `adapt`.
@@ -53,8 +59,6 @@ Describe the situation and let Seneca choose:
 Or name a format and that skill runs directly:
 
 > Make a 6-slide status deck on the Q3 migration, answer first.
-
-Examples made with the skills are in [`examples/`](examples).
 
 ## License
 
