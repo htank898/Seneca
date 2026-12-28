@@ -12,6 +12,8 @@ Paths below are relative to this skill's base directory.
 ## 1. Design pass
 If the `frontend-design` skill is available, invoke it before writing any markup so the piece has a deliberate aesthetic direction (palette, type, shape language). If it isn't, commit to a direction yourself: one bold idea, 2–4 flat colors, one display face. If the project already has a visual identity (an existing GIF, deck, or brand sheet), reuse it rather than inventing a new one.
 
+**Canvas first:** load the `html-in-canvas` skill and draw scene changes and hero moments through it by default. This renderer always supports it. `renderFrame` may return a promise, and the renderer waits for it.
+
 ## 2. Write the script as scenes
 Infer what you can and use `reference/video-parameters.md` for defaults (size per destination, pacing). Then write `scenes.json` next to where the video should live (the user's project, not inside this skill):
 

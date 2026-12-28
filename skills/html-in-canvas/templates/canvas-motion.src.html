@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canvas motion</title>
+<style>
+  :root { --bg: #e6e2d8; --ink: #1d2422; --muted: #66706c; --card: #fbfaf6; --accent: #c2482b; --rule: #d5d0c3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: #111; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); transform-origin: 0 0; background: var(--bg); color: var(--ink); overflow: hidden; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+  #scene { position: absolute; inset: 0; }
+
+  /* LAYERS: ordinary HTML and CSS, laid out where they rest. Anything outside a layer's own box is cut off,
+     so give a layer padding to hold its shadow. Don't put transform on the layer itself; animate its children,
+     or pass a matrix to g.draw(). */
+  #head { position: absolute; left: 80px; top: 76px; width: 920px; }
+  #head h1 { font-size: 84px; line-height: 1; letter-spacing: -2px; font-weight: 700; }
+  #card { position: absolute; left: 90px; top: 300px; width: 900px; height: 700px; padding: 50px; }
+  .sheet { width: 100%; height: 100%; background: var(--card); border-radius: 18px; padding: 46px 50px; box-shadow: 0 18px 40px rgba(40,36,24,.22); display: flex; flex-direction: column; }
+  .sheet h2 { font-size: 38px; font-weight: 600; }
+  .bars { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; align-items: end; margin-top: 30px; border-bottom: 3px solid var(--ink); }
+  .bar { background: var(--rule); height: calc(var(--v) * 1%); position: relative; }
+  .bar.hot { background: var(--accent); }
+  .bar b { position: absolute; left: 0; right: 0; top: -50px; text-align: center; font-size: 34px; font-variant-numeric: tabular-nums; }
+  .names { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; text-align: center; font-size: 28px; color: var(--muted); margin-top: 14px; }
+  #hud { position: fixed; right: 12px; bottom: 12px; z-index: 10; font: 12px/1.4 ui-monospace, monospace; color: #ccc; background: rgba(0,0,0,.6); padding: 6px 10px; border-radius: 6px; }
+  .capture #hud { display: none; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="scene">
+  <header id="head" class="layer"><h1>Replace this headline</h1></header>
+  <div id="card" class="layer"><div class="sheet">
+    <h2>Placeholder chart</h2>
+    <div class="bars">
+      <div class="bar" style="--v:34"><b>34</b></div><div class="bar" style="--v:41"><b>41</b></div><div class="bar" style="--v:46"><b>46</b></div>
+      <div class="bar" style="--v:58"><b>58</b></div><div class="bar hot" style="--v:83"><b>83</b></div>
+    </div>
+    <div class="names"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+  </div></div>
+</div></div>
+<div id="hud">space pause · ←/→ scrub · <span id="tc">0.000</span></div>
+
+<script>
+/* Same contract as gif-create's motion-shell, so its render-gif.mjs renders this page as is. */
+window.MOTION = { width: 1080, height: 1080, fps: 24, seconds: 5 };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const $ = (s) => document.querySelector(s);
+document.documentElement.style.setProperty("--w", window.MOTION.width + "px");
+document.documentElement.style.setProperty("--h", window.MOTION.height + "px");
+
+const hic = HIC.mount("#scene", { layers: ".layer" });
+const number = hic.where("#card", ".hot b");      // the element the lens points at
+
+/* A pure function of t in [0, 1). Change the DOM first, then RETURN hic.render(...): the renderer waits for it. */
+window.renderFrame = function (t) {
+  $("#tc").textContent = t.toFixed(3);
+  const tilt = inOut(seg(t, .08, .3)) - inOut(seg(t, .74, .94));      // lean back, then return: the loop is seamless
+  const look = inOut(seg(t, .34, .5)) - inOut(seg(t, .64, .74));      // the lens opens and closes
+  return hic.render((g) => {
+    g.draw("#head");
+    g.draw("#card", {
+      matrix: { rotateY: -24 * tilt, rotateX: 14 * tilt, z: -60 * tilt },
+      light: .6,
+      effects: [
+        ["shine", { p: seg(t, .1, .36), strength: .3 }],
+        // Opens over the number only, so the bars keep their true heights.
+        ["lens", { at: number.at, radius: [80 * look, 30 * look], round: 30 * look, zoom: 1.35 }],
+      ],
+    });
+  });
+};
+
+/* ---------- harness: sizing + preview loop (do not edit) ---------- */
+(function () {
+  const { width, height, fps, seconds } = window.MOTION, stage = $("#stage");
+  if (window.__CAPTURE__) { document.documentElement.classList.add("capture"); window.renderFrame(0); return; }
+  const fit = () => { const k = Math.min(innerWidth / width, innerHeight / height); stage.style.transform = `translate(${(innerWidth - width * k) / 2}px, ${(innerHeight - height * k) / 2}px) scale(${k})`; };
+  addEventListener("resize", fit); fit();
+  let playing = true, t = 0, last = performance.now();
+  const step = 1 / (fps * seconds);
+  addEventListener("keydown", (e) => {
+    if (e.code === "Space") { playing = !playing; e.preventDefault(); }
+    if (e.key === "ArrowRight") { t = (t + step) % 1; window.renderFrame(t); }
+    if (e.key === "ArrowLeft") { t = (t - step + 1) % 1; window.renderFrame(t); }
+  });
+  (function tick(now) { if (playing) { t = (t + (now - last) / 1000 / seconds) % 1; window.renderFrame(t); } last = now; requestAnimationFrame(tick); })(last);
+})();
+</script>
+</body>
+</html>

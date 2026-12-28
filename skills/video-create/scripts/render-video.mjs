@@ -248,8 +248,8 @@ const sceneAt = (t) => { let k = 0; VIDEO.scenes.forEach((s, i) => { if (t >= s.
 for (let i = 0; i < totalFrames; i++) {
   const t = i / fps;
   const cue = args["burn-captions"] ? cues.find((c) => t >= c.start && t < c.end) : null;
-  await page.evaluate(({ t, info, caption }) => {
-    window.renderFrame(t, info);
+  await page.evaluate(async ({ t, info, caption }) => {
+    await window.renderFrame(t, info);   // may return a promise (HTML in Canvas paints a frame later)
     const box = document.getElementById("__burned_captions__");
     if (box) { box.textContent = caption || ""; box.style.display = caption ? "block" : "none"; }
   }, { t, info: { frame: i, fps, duration, progress: t / duration, scene: sceneAt(t) }, caption: cue ? cue.lines.join("\n") : "" });

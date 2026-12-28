@@ -12,6 +12,8 @@ Paths below are relative to this skill's base directory.
 ## 1. Design pass
 If the `frontend-design` skill is available, invoke it before writing any markup so the piece has a deliberate aesthetic direction (palette, type, shape language). If it isn't, commit to a direction yourself: one bold idea, 2–4 flat colors, one display face. Generic gradients and stock-looking emoji are the "humanoid robot" of motion design. Avoid them.
 
+**Canvas first:** load the `html-in-canvas` skill and draw the scene through it by default. This renderer always supports it, so transitions, tilts, lenses and textures on real type cost nothing in compatibility. Use the plain shell below only when no moment in the piece gains from it.
+
 ## 2. Gather only what's missing
 Infer what you can from the request and use the defaults in `reference/motion-parameters.md` for the rest. Ask only when a choice can't be guessed and would change the piece substantially:
 - **Purpose**: explainer, gag, status loop, logo sting, data animation, social post

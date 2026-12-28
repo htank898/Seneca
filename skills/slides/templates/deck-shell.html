@@ -74,7 +74,8 @@ html, body { height: 100%; background: #0d0d0d; overflow: hidden; }
 .slide.active { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; z-index: 2; }
 .slide .notes { display: none; }
 
-/* transitions: data-transition on a slide (or on #deck as the default) */
+/* transitions: data-transition on a slide (or on #deck as the default).
+   liquid, peel, dissolve and mosaic are drawn by the html-in-canvas runtime, and fall back to a fade. */
 .slide[data-transition="slide"].past   { transform: translateX(-100%); opacity: 1; }
 .slide[data-transition="slide"].future { transform: translateX(100%);  opacity: 1; }
 .slide[data-transition="zoom"].past    { transform: scale(1.08); }
@@ -201,9 +202,17 @@ body.overview [data-build].hidden { opacity: 1; transform: none; }
   }
 
   function go(i, s = 0) {
+    const was = cur;
     cur = Math.max(0, Math.min(slides.length - 1, i));
     step = s === Infinity ? builds[cur].length : Math.max(0, Math.min(builds[cur].length, s));
     render();
+    // Canvas transitions (liquid, peel, dissolve, mosaic): only if the page has the html-in-canvas runtime and the
+    // browser supports it. Otherwise the slides crossfade. The slide being entered (or left, going back) names the effect.
+    const fx = slides[Math.max(was, cur)].dataset.transition;
+    if (was !== cur && window.HIC?.effects[fx]?.params.to && !document.body.classList.contains("overview")) {
+      const ms = parseFloat(getComputedStyle(root).getPropertyValue("--dur"));
+      HIC.transition(slides[was], slides[cur], fx, { duration: ms < 50 ? 0 : ms * 1.6 });
+    }
   }
   const next = () => (step < builds[cur].length ? go(cur, step + 1) : cur < slides.length - 1 && go(cur + 1, 0));
   const prev = () => (step > 0 ? go(cur, step - 1) : cur > 0 && go(cur - 1, Infinity));
