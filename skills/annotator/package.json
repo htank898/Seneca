@@ -1,0 +1,10 @@
+{
+  "name": "annotator",
+  "version": "1.0.0",
+  "description": "Highlight part of an HTML or PDF document, say what to change, and watch Claude change it.",
+  "type": "module",
+  "private": true,
+  "bin": { "annotator": "server.js" },
+  "scripts": { "start": "node server.js", "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=18" }
+}
