@@ -123,6 +123,7 @@ For anything the shell doesn't cover (a chart, a client's logo wall, a one-off g
    - `build` runs once and writes the markup.
    - `draw` runs every frame and must be a pure function of `k`. `k.t` is seconds since the overlay started, `k.left` is seconds until it ends, `k.dur` is its length, `k.p` is progress 0..1, and `k.abs` is output time. Cued prop times in `o.props` are absolute output seconds, so compare them with `k.abs` or subtract `o.from`.
    - No CSS animations, timers, or unseeded randomness.
+   - For a full-screen card, a product screen in 3D, or a reveal, draw it with the `html-in-canvas` skill. Return its promise from `renderFrame`, and run `prepare.mjs` on the page. The canvas is transparent over the footage. The footage itself can't go through it.
 3. Use the palette tokens (`var(--signal)` etc.) and the `--u` unit (1% of the short side).
 4. `window.EDIT.words` has every transcript word on the output timeline.
 

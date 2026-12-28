@@ -12,6 +12,8 @@ Paths below are relative to this skill's base directory.
 ## 1. Design pass
 If the `frontend-design` skill is available, invoke it first. A banner is seen for about a second behind someone's photo, so it needs **one idea**: a name and a single line, plus one visual motif that says something specific about the person (their field, their city, their hobbies, the way they work). Stock gradients and generic "tech" line art are the humanoid robot here.
 
+**Canvas first:** for a motif with depth, texture, a tilt or a curve, use the `html-in-canvas` skill. Keep the name and line on a clean, unwarped layer.
+
 **Personal vs. employer:** a profile banner belongs to the person. Don't borrow an employer's brand colors or logo unless they ask for it; a job title can name the company in plain text.
 
 ## 2. Gather only what's missing

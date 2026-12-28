@@ -12,6 +12,8 @@ Paths below are relative to this skill's base directory.
 ## 1. Design pass
 If the `frontend-design` skill is available, invoke it first: one bold idea, a deliberate palette, a type pairing, and a shape language that fits the person or brand. If it isn't available, choose those yourself. Stock gradients, generic icons, and centered-text-on-a-blur are the "humanoid robot" here.
 
+**Canvas first:** if the design has depth, texture, glass, a tilt or a curve, build it with the `html-in-canvas` skill, which does those to live HTML. Flat type on a flat field doesn't need it.
+
 ## 2. Gather only what's missing
 Infer what you can and use the defaults in `reference/graphic-parameters.md`:
 - **Destination**, which sets the size. Pick a preset (`linkedin-banner`, `og-image`, `youtube-thumbnail`, `avatar`, …) or use any custom size.

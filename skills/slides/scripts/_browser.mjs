@@ -1,7 +1,7 @@
 // Shared bootstrap: installs Playwright into this skill folder on first run,
 // then launches Chromium (falling back to an installed Google Chrome).
 import { execSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -13,8 +13,12 @@ function sh(cmd) {
 }
 
 async function loadPlaywright() {
-  if (!existsSync(join(SKILL_DIR, "node_modules", "playwright"))) {
-    console.error("[setup] installing playwright into", SKILL_DIR);
+  // Reinstall when package.json pins a different version, so an old install can't keep an old Chromium.
+  const json = (p) => JSON.parse(readFileSync(p, "utf8"));
+  const have = join(SKILL_DIR, "node_modules", "playwright", "package.json");
+  const want = json(join(SKILL_DIR, "package.json")).dependencies.playwright;
+  if (!existsSync(have) || json(have).version !== want) {
+    console.error(`[setup] installing playwright ${want} into`, SKILL_DIR);
     sh("npm install --silent --no-audit --no-fund");
   }
   const require = createRequire(join(SKILL_DIR, "package.json"));

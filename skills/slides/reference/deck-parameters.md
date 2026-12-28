@@ -38,6 +38,7 @@
 
 ## Transitions and builds
 - **Default `fade`** (600ms). Use `slide` for sequential narrative, `zoom` to dive into a detail, `rise` for statements, and `none` for rapid-fire sequences.
+- **Canvas transitions** (`liquid`, `peel`, `dissolve`, `mosaic`) mark the turn in the story: problem to solution, old to new. One or two per deck. They take 1.6 × `--dur`. See the `html-in-canvas` skill.
 - At most 2 transition types per deck. Motion should signal structure, not decorate.
 - **Builds (`data-build`):** use them for reveals that the speaker talks through: lists, step-by-step diagrams, and the punchline of a comparison. Don't build every slide.
 - `prefers-reduced-motion` is respected automatically.
