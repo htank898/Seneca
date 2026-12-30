@@ -26,6 +26,7 @@ The whole clip is one HTML page, drawn with [HTML in Canvas](skills/html-in-canv
 | **character-3d** | A character image (plus optional back and side views) turned into a textured, Rigify-rigged 3D model, all local | `.blend` + `.glb` |
 | **animate** | Bodies that move: ready-made clips chained into a performance (Quaternius CC0, your Mixamo downloads), mocap/BVH retargeting, a gait library (CMU, 100STYLE), motion capture from video, statistical motion models, sports actions | `.mp4` + `.bvh` |
 | **adapt** | Real footage restaged in 3D: the captured performance drives a character and world built in Blender, with Gemini concept art as the target | `.mp4` + `.blend` |
+| **annotator** | A local web app for marking up a finished document: highlight part of an HTML page or PDF, type or dictate the change, and Claude makes it on the page, with version history | `.html` / `.pdf` |
 
 Each skill gives Claude a reference sheet of the parameters a professional would think about (form factors, safe areas, type scales, paper sizes, loop timing, file-size budgets) and a render script that turns the source into the final file.
 
@@ -49,6 +50,7 @@ Plugin skills are namespaced (`/seneca:seneca`, `/seneca:slides`, …). For a ba
 - **3D:** Blender for `blender`, `character-3d`, `animate`, and `adapt`.
 - **`adapt`, `ellipse-paint`:** `GEMINI_API_KEY`, used only for the Gemini concept-art stages. `ellipse-paint` also uses `uv` for its Python env (numpy, resvg, vtracer, contourpy).
 - **`character-3d`:** an Apple Silicon Mac, ~17 GB of disk for the one-time engine install (`skills/character-3d/scripts/setup.sh`), and a free Hugging Face login for the gated DINOv3 weights. 24 GB+ of memory is recommended.
+- **`annotator`:** Chrome and a signed-in Claude Code. It uses no Playwright or `ffmpeg`.
 
 ## Usage
 
